@@ -1,0 +1,697 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 48px;
+  background: transparent;
+  backdrop-filter: var(--nav-blur);
+  -webkit-backdrop-filter: var(--nav-blur);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: border-color 0.3s ease;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  height: 64px;
+  width: auto;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.theme-toggle {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+.theme-toggle:hover {
+  border-color: var(--text-secondary);
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 24px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Minimalist Hero Section */
+.hero-section {
+  text-align: center;
+  max-width: 700px;
+  margin: 60px auto 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  margin-bottom: 24px;
+}
+
+.scrolling-text-container {
+  display: inline-flex;
+  flex-direction: column;
+  height: 1.1em;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 6px;
+}
+
+.scrolling-text {
+  display: flex;
+  flex-direction: column;
+  animation: slideWords 8s infinite cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scrolling-text span {
+  height: 1.1em;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, #A855F7, #EC4899, #F43F5E);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes slideWords {
+
+  0%,
+  18% {
+    transform: translateY(0);
+  }
+
+  22%,
+  38% {
+    transform: translateY(-1.1em);
+  }
+
+  42%,
+  58% {
+    transform: translateY(-2.2em);
+  }
+
+  62%,
+  78% {
+    transform: translateY(-3.3em);
+  }
+
+  82%,
+  100% {
+    transform: translateY(-4.4em);
+  }
+}
+
+.arcen-subtitle {
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+.arcen-bg-glow {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Custom SVG Lottie-like Animations styling */
+
+.hero-animations {
+  position: absolute;
+  top: 0;
+  left: 40%;
+  width: 100vw;
+  max-width: 1500px;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  transform: translateX(-50%);
+}
+
+.crypto-anim {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  transform: translate(-50%, -50%);
+  /* Centering origin */
+}
+
+/* Specific position relative to the center of hero-animations */
+.anim-bitcoin {
+  top: 10%;
+  left: 15%;
+  animation: floatBitcoin 7s ease-in-out infinite alternate;
+}
+
+.anim-shield {
+  top: -10%;
+  left: 25%;
+  width: 110px;
+  height: 110px;
+  animation: floatShield 7s ease-in-out infinite alternate;
+}
+
+.anim-contract {
+  top: 100%;
+  left: 20%;
+  width: 90px;
+  height: 90px;
+  animation: floatContract 8s ease-in-out infinite auto alternate-reverse;
+}
+
+.anim-ethereum {
+  top: 80%;
+  left: 80%;
+  width: 110px;
+  height: 110px;
+  animation: floatEthereum 6s ease-in-out infinite alternate;
+}
+
+.anim-mesh {
+  top: 15%;
+  left: 85%;
+  width: 140px;
+  height: 140px;
+  animation: floatMesh 10s ease-in-out infinite alternate;
+}
+
+/* Keyframes for components' internal SVG elements */
+
+/* Bitcoin */
+.btc-circle {
+  animation: rotateCoin 12s linear infinite;
+  transform-origin: center;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 0;
+}
+
+.btc-orbit {
+  animation: rotateOrbit 15s linear infinite reverse;
+  transform-origin: center;
+}
+
+@keyframes floatBitcoin {
+  0% {
+    transform: translateY(0) rotate(-10deg);
+  }
+
+  100% {
+    transform: translateY(-30px) rotate(10deg);
+    opacity: 0.8;
+  }
+}
+
+@keyframes rotateCoin {
+  0% {
+    stroke-dashoffset: 200;
+  }
+
+  50% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: -200;
+  }
+}
+
+@keyframes rotateOrbit {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Ethereum */
+.eth-float-up {
+  animation: ethUp 4s ease-in-out infinite alternate;
+}
+
+.eth-float-down {
+  animation: ethDown 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatEthereum {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-20px);
+    opacity: 0.9;
+  }
+}
+
+@keyframes ethUp {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes ethDown {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(5px);
+  }
+}
+
+/* Blockchain / Connected Blocks */
+.chain-link-1 {
+  animation: chainFlow 2s linear infinite;
+}
+
+.chain-link-2 {
+  animation: chainFlow 2s linear infinite reverse;
+}
+
+.chain-block-1 {
+  animation: blockPulse 3s ease-in-out infinite alternate;
+}
+
+.chain-block-2 {
+  animation: blockPulse 3s ease-in-out infinite alternate 1s;
+}
+
+.chain-block-3 {
+  animation: blockPulse 3s ease-in-out infinite alternate 2s;
+}
+
+.chain-dot-1 {
+  animation: blinkDot 1s step-end infinite;
+}
+
+.chain-dot-3 {
+  animation: blinkDot 1s step-end infinite 0.5s;
+}
+
+@keyframes floatMesh {
+  0% {
+    transform: translateY(0) rotate(5deg);
+  }
+
+  100% {
+    transform: translateY(-15px) rotate(-5deg);
+    opacity: 0.8;
+  }
+}
+
+@keyframes chainFlow {
+  0% {
+    stroke-dashoffset: 6;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes blockPulse {
+  0% {
+    filter: brightness(1) drop-shadow(0 0 0px transparent);
+  }
+
+  100% {
+    filter: brightness(1.2) drop-shadow(0 0 5px rgba(236, 72, 153, 0.4));
+    transform: scale(1.02);
+  }
+}
+
+@keyframes blinkDot {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Smart Contract */
+.contract-lines {
+  stroke-dasharray: 30;
+  animation: writeLines 4s linear infinite alternate;
+}
+
+.contract-check {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  animation: checkDraw 4s ease forwards infinite;
+  animation-delay: 2s;
+}
+
+.contract-seal {
+  animation: pulseSeal 3s infinite alternate;
+}
+
+@keyframes floatContract {
+  0% {
+    transform: translateY(0) rotate(5deg);
+  }
+
+  100% {
+    transform: translateY(-15px) rotate(-5deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes writeLines {
+  0% {
+    stroke-dashoffset: 30;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes checkDraw {
+
+  0%,
+  50% {
+    stroke-dashoffset: 20;
+  }
+
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulseSeal {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1.05);
+    opacity: 1;
+    filter: drop-shadow(0 0 6px #10B981);
+  }
+}
+
+/* Secure Shield */
+.shield-body {
+  animation: shieldPulse 4s infinite alternate;
+}
+
+.shield-lock-hook {
+  stroke-dasharray: 15;
+  animation: lockSnap 4s infinite;
+}
+
+@keyframes floatShield {
+  0% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  100% {
+    transform: translateY(-15px) rotate(5deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes shieldPulse {
+  0% {
+    filter: drop-shadow(0 0 2px rgba(59, 130, 246, 0.3));
+  }
+
+  100% {
+    filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.7));
+  }
+}
+
+@keyframes lockSnap {
+
+  0%,
+  30% {
+    stroke-dashoffset: 15;
+  }
+
+  40%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* UI Cards */
+.clean-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 32px;
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 40px;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.fade-in {
+  animation: UIFadeIn 0.6s ease-out forwards;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.delay-anim {
+  animation-delay: 0.1s;
+}
+
+@keyframes UIFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.clean-card h3 {
+  font-size: 20px;
+  margin-bottom: 24px;
+  letter-spacing: -0.5px;
+}
+
+.mint-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.date-wrapper,
+.file-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding-left: 2px;
+}
+
+.app-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app-input:focus {
+  border-color: var(--text-secondary);
+  box-shadow: 0 0 0 2px rgba(107, 114, 128, 0.1);
+}
+
+.file-input-wrapper input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px dashed var(--border-color);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  background: var(--bg-primary);
+}
+
+.file-input-wrapper input[type="file"]::file-selector-button {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-right: 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: border-color 0.2s ease;
+}
+
+.file-input-wrapper input[type="file"]:hover {
+  border-color: var(--text-primary);
+}
+
+.action-btn {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  color: var(--bg-primary);
+}
+
+.secondary-btn {
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color);
+}
+
+.action-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.secondary-btn:hover:not(:disabled) {
+  border-color: var(--text-secondary);
+  background: var(--bg-primary) !important;
+}
+
+.action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.primary-pulse:hover:not(:disabled) {
+  box-shadow: 0 0 15px rgba(107, 114, 128, 0.3);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.nft-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nft-card:hover {
+  border-color: var(--text-secondary);
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow);
+}
+
+.nft-image-container {
+  width: 100%;
+  height: 200px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.nft-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nft-info {
+  padding: 18px 20px;
+}
+
+.nft-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nft-details {
+  margin-top: 12px;
+}
+
+.nft-badge {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: monospace;
+}
