@@ -68,7 +68,9 @@ function App() {
       const formData = new FormData();
       formData.append("file", file);
 
-      const uploadRes = await fetch("http://localhost:3000/upload", {
+      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
+      const uploadRes = await fetch(`${API_URL}/upload`, {
         method: "POST",
         body: formData,
       });
@@ -85,7 +87,7 @@ function App() {
         ]
       };
 
-      const metaRes = await fetch("http://localhost:3000/upload-json", {
+      const metaRes = await fetch(`${API_URL}/upload-json`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
